@@ -3,6 +3,9 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Tilemaps;
 
+/// <summary>
+/// 迷路の生成
+/// </summary>
 public class MazeGenerator : MonoBehaviour
 {
     // 現在のマップのサイズ
@@ -30,12 +33,10 @@ public class MazeGenerator : MonoBehaviour
     [SerializeField] TileBase _wallTile, _wayTile, _startTile, _goalTile;
 
 
-    void Start()
-    {
-        DoGenerateMaze();
-    }
-
-    private void DoGenerateMaze()
+    /// <summary>
+    /// 迷路の生成を開始
+    /// </summary>
+    public void DoGenerateMaze()
     {
         InitializeMaze();
         StartCoroutine(GenerateData());
@@ -67,6 +68,9 @@ public class MazeGenerator : MonoBehaviour
                 RenderTile(new Vector2Int(x, y), TileType.Wall);
             }
         }
+
+        // 迷路の大きさにカメラを合わせる
+        GameManager.Instance.SetCameraSize();
 
         // ランダムな迷路の範囲内で奇数のタイルを生成のスタート地点に決定
         Vector2Int firstTile = new Vector2Int(Random.Range(0, _currentMazeSize - 1), Random.Range(0, _currentMazeSize - 1));
@@ -114,6 +118,8 @@ public class MazeGenerator : MonoBehaviour
         RenderTile(new Vector2Int(1, 1), TileType.Start);
         _mazeData.SetTileData(new Vector2Int(_currentMazeSize - 2, _currentMazeSize - 2), TileType.Goal);
         RenderTile(new Vector2Int(_currentMazeSize - 2, _currentMazeSize - 2), TileType.Goal);
+
+        GameManager.Instance.FinishSettingMaze();
     }
 
     /// <summary>

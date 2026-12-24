@@ -1,0 +1,18 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 62a9b03044b89034582bc83639d25cb5, type: 3}
+  m_Name: MazeData
+  m_EditorClassIdentifier: Assembly-CSharp::MazeData
+  <StartMazeSize>k__BackingField: 5
+  <AddMazeSize>k__BackingField: 3
+  <WaitGenerateTileTime>k__BackingField: 0
+  <CameraPadding>k__BackingField: 1
