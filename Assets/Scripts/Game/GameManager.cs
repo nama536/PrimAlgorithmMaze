@@ -1,15 +1,18 @@
 using UnityEngine;
+using UnityEngine.SceneManagement;
 using UnityEngine.Tilemaps;
 
 public class GameManager : MonoBehaviour
 {
-    public bool CanMove { get; private set; } = false;
+    public bool CanMove { get; private set; } = false; //現在操作が可能かどうか
 
     private Camera _mainCamera;
     [SerializeField] Tilemap _tilemap;
     [SerializeField] MazeData _mazeData;
     [SerializeField] MazeGenerator _mazeGenerator;
     [SerializeField] PlayerController _playerController;
+    [SerializeField] Timer _timer;
+
 
     public static GameManager Instance { get; private set; }
     void Awake() { if (Instance == null) Instance = this; }
@@ -33,6 +36,7 @@ public class GameManager : MonoBehaviour
     /// </summary>
     public void FinishSettingMaze()
     {
+        _timer.SetTimer();
         _playerController.StartMove();
         CanMove = true;
     }
@@ -43,10 +47,17 @@ public class GameManager : MonoBehaviour
     /// <param name="DoGoal">ゴールしたかどうか</param>
     public void StageFinish(bool DoGoal)
     {
+        // ゴールしてたら次のステージへ
         if (DoGoal == true) 
         {
             _mazeData.NowStage++;
             DoSettingMaze();
+        }
+        // 制限時間内に到達できなければ終了
+        else
+        {
+            CanMove = false;
+            SceneManager.LoadScene("Result");
         }
     }
 

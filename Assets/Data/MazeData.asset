@@ -14,5 +14,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::MazeData
   <StartMazeSize>k__BackingField: 5
   <AddMazeSize>k__BackingField: 3
-  <WaitGenerateTileTime>k__BackingField: 0
+  <WaitGenerateMazeTime>k__BackingField: 5
   <CameraPadding>k__BackingField: 1
+  <TimeLimit>k__BackingField: 7

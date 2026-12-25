@@ -71,16 +71,6 @@ public class MazeGenerator : MonoBehaviour
 
         // 迷路の大きさにカメラを合わせる
         GameManager.Instance.SetCameraSize();
-
-        // ランダムな迷路の範囲内で奇数のタイルを生成のスタート地点に決定
-        Vector2Int firstTile = new Vector2Int(Random.Range(0, _currentMazeSize - 1), Random.Range(0, _currentMazeSize - 1));
-        if (firstTile.x % 2 == 0) firstTile.x++;
-        if (firstTile.y % 2 == 0) firstTile.y++;
-
-        // 生成のスタート地点を設定
-        _mazeData.SetTileData(firstTile, TileType.Way);
-        RenderTile(firstTile, TileType.Way);
-        CheckNSEWTile(firstTile);
     }
 
     /// <summary>
@@ -88,6 +78,22 @@ public class MazeGenerator : MonoBehaviour
     /// </summary>
     private IEnumerator GenerateData()
     {
+        // １タイル生成毎の待ち時間を迷路のサイズから計算
+        int twoAheadTileCount = ((_currentMazeSize - 1) / 2) * ((_currentMazeSize - 1) / 2);
+        int generateTileCount = 2 * twoAheadTileCount - 1;
+        float waitGenerateTileTime = _mazeData.WaitGenerateMazeTime / generateTileCount;
+
+        // ランダムな迷路の範囲内で奇数のタイルを生成のスタート地点に決定
+        Vector2Int firstTile = new Vector2Int(Random.Range(0, _currentMazeSize - 1), Random.Range(0, _currentMazeSize - 1));
+        if (firstTile.x % 2 == 0) firstTile.x++;
+        if (firstTile.y % 2 == 0) firstTile.y++;
+
+        // 生成のスタート地点を設定
+        yield return new WaitForSeconds(waitGenerateTileTime);
+        _mazeData.SetTileData(firstTile, TileType.Way);
+        RenderTile(firstTile, TileType.Way);
+        CheckNSEWTile(firstTile);
+
         // 生成待ちの道がなくなるまで
         while (_waitWays.Count > 0)
         {
@@ -97,10 +103,10 @@ public class MazeGenerator : MonoBehaviour
             // 二つ先のタイルが壁だったら道を繋げる
             if (_mazeData.GetTileData(targetWay.TwoAhead) == TileType.Wall)
             {
-                yield return new WaitForSeconds(_mazeData.WaitGenerateTileTime);
+                yield return new WaitForSeconds(waitGenerateTileTime);
                 _mazeData.SetTileData(targetWay.OneAhead, TileType.Way);
                 RenderTile(targetWay.OneAhead, TileType.Way);
-                yield return new WaitForSeconds(_mazeData.WaitGenerateTileTime);
+                yield return new WaitForSeconds(waitGenerateTileTime);
                 _mazeData.SetTileData(targetWay.TwoAhead, TileType.Way);
                 RenderTile(targetWay.TwoAhead, TileType.Way);
 
@@ -113,7 +119,6 @@ public class MazeGenerator : MonoBehaviour
         }
 
         // 左下をスタート地点にして右上をゴール地点にする
-        yield return new WaitForSeconds(_mazeData.WaitGenerateTileTime);
         _mazeData.SetTileData(new Vector2Int(1, 1), TileType.Start);
         RenderTile(new Vector2Int(1, 1), TileType.Start);
         _mazeData.SetTileData(new Vector2Int(_currentMazeSize - 2, _currentMazeSize - 2), TileType.Goal);

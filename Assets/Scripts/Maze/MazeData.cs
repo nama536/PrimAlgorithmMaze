@@ -22,10 +22,12 @@ public class MazeData : ScriptableObject
     [field: SerializeField] public int StartMazeSize { get; private set; }
     [field: Header("クリアで何タイル大きくするか")]
     [field: SerializeField] public int AddMazeSize { get; private set; }
-    [field: Header("１タイル毎の生成待ち時間")]
-    [field: SerializeField] public float WaitGenerateTileTime { get; private set; }
+    [field: Header("迷路の生成待ち時間")]
+    [field: SerializeField] public float WaitGenerateMazeTime { get; private set; }
     [field: Header("カメラの迷路に対する余白")]
     [field: SerializeField] public float CameraPadding { get; private set; }
+    [field: Header("制限時間")]
+    [field: SerializeField] public float TimeLimit { get; private set; }
 
     // マス目ごとのタイルの情報（0=壁 1=道 2=スタート 3=ゴール）
     [NonSerialized] public TileType[,] TileData;
