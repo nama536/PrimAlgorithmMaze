@@ -19,6 +19,7 @@ public class GameManager : MonoBehaviour
     void Start()
     {
         _mainCamera = Camera.main;
+        _mazeData.NowStage = 1;
         DoSettingMaze();
     }
 
