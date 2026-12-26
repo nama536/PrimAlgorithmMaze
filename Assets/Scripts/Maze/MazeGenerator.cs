@@ -100,19 +100,16 @@ public class MazeGenerator : MonoBehaviour
             // ランダムに生成待ちの道を指定
             WaitWay targetWay = _waitWays[Random.Range(0, _waitWays.Count)];
 
-            // 二つ先のタイルが壁だったら道を繋げる
-            if (_mazeData.GetTileData(targetWay.TwoAhead) == TileType.Wall)
-            {
-                yield return new WaitForSeconds(waitGenerateTileTime);
-                _mazeData.SetTileData(targetWay.OneAhead, TileType.Way);
-                RenderTile(targetWay.OneAhead, TileType.Way);
-                yield return new WaitForSeconds(waitGenerateTileTime);
-                _mazeData.SetTileData(targetWay.TwoAhead, TileType.Way);
-                RenderTile(targetWay.TwoAhead, TileType.Way);
+            // 道を繋げる
+            yield return new WaitForSeconds(waitGenerateTileTime);
+            _mazeData.SetTileData(targetWay.OneAhead, TileType.Way);
+            RenderTile(targetWay.OneAhead, TileType.Way);
+            yield return new WaitForSeconds(waitGenerateTileTime);
+            _mazeData.SetTileData(targetWay.TwoAhead, TileType.Way);
+            RenderTile(targetWay.TwoAhead, TileType.Way);
 
-                // そこから先のタイルが繋げられるか確認
-                CheckNSEWTile(targetWay.TwoAhead);
-            }
+            // そこから先のタイルが繋げられるか確認
+            CheckNSEWTile(targetWay.TwoAhead);
 
             // 生成待ちリストから削除
             _waitWays.Remove(targetWay);
@@ -139,7 +136,7 @@ public class MazeGenerator : MonoBehaviour
             Vector2Int oneAhead = targetTile + nsewInt; //１マス先
             Vector2Int twoAhead = targetTile + (nsewInt * 2); //２マス先
 
-            // ２つ先のタイルが生成可能範囲内で壁で
+            // ２つ先のタイルが生成可能範囲内で
             if (0 < twoAhead.x && twoAhead.x < _currentMazeSize && 0 < twoAhead.y && twoAhead.y < _currentMazeSize)
             {
                 // ２つ先のタイルが壁で
