@@ -14,6 +14,11 @@ public class ResultController : MonoBehaviour
         _resultText.text = "Ended at Stage " + _mazeData.NowStage;
     }
 
+    public void Retry()
+    {
+        SceneManager.LoadScene("MainGame");
+    }
+
     public void BackToTitle()
     {
         SceneManager.LoadScene("Title");

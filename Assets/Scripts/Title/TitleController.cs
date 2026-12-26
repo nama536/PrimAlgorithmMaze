@@ -7,4 +7,9 @@ public class TitleController : MonoBehaviour
     {
         SceneManager.LoadScene("MainGame");
     }
+
+    public void GameQuit()
+    {
+        Application.Quit();
+    }
 }
